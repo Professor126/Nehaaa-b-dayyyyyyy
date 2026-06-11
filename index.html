@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Surprise for Neha 💖</title>
+  <!-- SEO & Description -->
+  <meta name="description" content="An interactive, glowing 3D surprise for Neha with falling flowers, gifts, and music!">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;800&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Interactive Canvas Background -->
+  <canvas id="canvas-bg"></canvas>
+
+  <!-- Interactive Cursor Spotlight/Trail Effect -->
+  <div id="cursor-glow"></div>
+
+  <!-- Central Envelope / Card Wrapper -->
+  <div class="envelope-container" id="envelope-container">
+    <div class="envelope" id="envelope">
+      <!-- Back Flap of the Envelope -->
+      <div class="envelope-back"></div>
+      
+      <!-- The Letter Content inside the envelope -->
+      <div class="letter" id="letter">
+        <div class="letter-content">
+          <h1 class="letter-title">Happy Birthday, Neha! 💖</h1>
+          <p class="letter-body">
+            To the most special, wonderful (and slightly suar) girl in the world! 🌸✨<br><br>
+            May your day be filled with endless laughter, glowing moments, and all the love you deserve. You bring so much light and joy into life. Hover your mouse around to see the particles repel, and once you're ready, click the button below for the main surprise! 🎂🎁
+          </p>
+          <div class="letter-signature">With all my love,</div>
+          <div class="letter-sender">Your Special One</div>
+        </div>
+      </div>
+      
+      <!-- Left & Right Flaps -->
+      <div class="envelope-left"></div>
+      <div class="envelope-right"></div>
+      
+      <!-- Front Cover / Flap that opens -->
+      <div class="envelope-top" id="envelope-top"></div>
+      
+      <!-- Interaction Trigger overlay (glowing heart wax seal + prompt) -->
+      <div class="interaction-layer" id="interaction-layer">
+        <div class="wax-seal" id="wax-seal">
+          <div class="seal-heart">❤</div>
+        </div>
+        <div class="hint-text" id="hint-text">For Neha</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Congratulations Button -->
+  <button id="congrats-btn" title="Surviving 17 Years">🎉 Congratulations on Surviving 17 Years Completely! 🎉</button>
+
+  <!-- Netflix Documentary Container (initially hidden) -->
+  <div id="netflix-container" class="netflix-page-hidden">
+    <!-- Netflix Navigation -->
+    <header class="netflix-header">
+      <div class="netflix-logo">NETFLIX</div>
+      <div class="netflix-profile">
+        <div class="netflix-avatar">N</div>
+      </div>
+    </header>
+
+    <!-- Netflix Hero Details -->
+    <main class="netflix-details-grid">
+      <!-- Left Details Column -->
+      <section class="netflix-info-column">
+        <span class="netflix-original-tag">N ORIGINAL DOCUMENTARY SPECIAL</span>
+        <h1 class="netflix-title">NEHA</h1>
+        <h2 class="netflix-subtitle">Surviving 17 Years of Pure Chaos</h2>
+        
+        <!-- Metadata -->
+        <div class="netflix-meta-row">
+          <span class="meta-match">99% Match</span>
+          <span class="meta-year">2026</span>
+          <span class="meta-badge">17+</span>
+          <span class="meta-seasons">1 Season</span>
+          <span class="meta-badge">Ultra HD 4K</span>
+          <span class="meta-badge">Dolby Atmos</span>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="netflix-actions">
+          <button class="btn-play" id="btn-play">▶ Play Episode 1</button>
+          <button class="btn-info" id="btn-info">✓ Added to My List</button>
+        </div>
+
+        <!-- The Main Synopsis Letter -->
+        <article class="netflix-synopsis">
+          <p class="synopsis-greeting">Hey Nehaaaaaaaaaaaaa !</p>
+          <p class="synopsis-p">Happy birthday myy cuteee bangalan! ❤️✨</p>
+          <p class="synopsis-p">I wanted to make something entirely yours today, which is why you’re looking at a whole webpage built just for you. You deserve a little rest from your stressful assignment thing. And remember, assignment has ASS in it, and i know you are the best pegger so you can beat the ass of your assignment !</p>
+          <p class="synopsis-p">Honestly, I’m just so incredibly grateful to have you in my life. Thank you for the endless laughs, the inside jokes, and for just being the wonderful, irreplacebale BEST friend you are. Life is infinitely better with you in it.</p>
+          <p class="synopsis-p">Since I know how much you love getting lost in a good story, I have a little promise for you. Someday soon, I’m going to gift you a book that belongs on your shelf. I’m still deciding between the magic of <em>The Goblet of Fire</em>, the beautiful, strange worlds of Murakami's <em>Kafka on the Shore</em> or <em>Norwegian Wood</em>, or the absolute mind-trip that is <em>Verity</em>. But whichever one it is, it’s coming your way.</p>
+          <p class="synopsis-closing">I hope your day is as amazing as you are.</p>
+          <p class="synopsis-signature">Always,</p>
+        </article>
+      </section>
+
+      <!-- Right Visual Poster Column -->
+      <section class="netflix-poster-column">
+        <div class="netflix-poster-wrapper">
+          <div class="netflix-poster">
+            <div class="poster-inner">
+              <div class="poster-neon-glow"></div>
+              <div class="poster-title">SURVIVING NEHA</div>
+              <div class="poster-sub">A FRIENDSHIP STORY</div>
+              <div class="poster-art">
+                <span class="art-heart">❤</span>
+                <span class="art-books">📚</span>
+                <span class="art-flower">🌸</span>
+              </div>
+              <div class="poster-footer">N ORIGINAL SPECIAL</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Netflix Episodes Section -->
+    <footer class="netflix-episodes-section">
+      <h3 class="episodes-header-title">Episodes | <span class="episode-subtitle">Surviving 17 Years</span></h3>
+      <div class="episodes-grid">
+        <!-- Episode 1 -->
+        <div class="episode-card" data-episode-idx="0">
+          <div class="episode-thumbnail-wrapper">
+            <div class="episode-thumb thumb-ep1">
+              <span class="thumb-icon">🌸</span>
+            </div>
+            <span class="episode-number">1</span>
+          </div>
+          <div class="episode-info">
+            <div class="episode-meta">
+              <h4>The Cute Bangalan</h4>
+              <span class="episode-duration">45m</span>
+            </div>
+            <p class="episode-desc">Looking back, meeting you was so unexpectedly special. Grinding through that Kaggle course together...</p>
+          </div>
+        </div>
+
+        <!-- Episode 2 -->
+        <div class="episode-card" data-episode-idx="1">
+          <div class="episode-thumbnail-wrapper">
+            <div class="episode-thumb thumb-ep2">
+              <span class="thumb-icon">📝</span>
+            </div>
+            <span class="episode-number">2</span>
+          </div>
+          <div class="episode-info">
+            <div class="episode-meta">
+              <h4>The Assignment Pegger</h4>
+              <span class="episode-duration">52m</span>
+            </div>
+            <p class="episode-desc">Things really shifted for me around 9 December 2025. That was the exact time I started loving you even more...</p>
+          </div>
+        </div>
+
+        <!-- Episode 3 -->
+        <div class="episode-card" data-episode-idx="2">
+          <div class="episode-thumbnail-wrapper">
+            <div class="episode-thumb thumb-ep3">
+              <span class="thumb-icon">📖</span>
+            </div>
+            <span class="episode-number">3</span>
+          </div>
+          <div class="episode-info">
+            <div class="episode-meta">
+              <h4>The Literary Promise</h4>
+              <span class="episode-duration">60m</span>
+            </div>
+            <p class="episode-desc">I look at you today and see this incredibly great, ambitious girl who loves diving into random intellectual stuffs...</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Netflix Episode Modal (initially hidden) -->
+  <div id="episode-modal" class="modal-hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" title="Close Details">&times;</button>
+      <div class="modal-banner" id="modal-banner">
+        <div class="modal-banner-glow"></div>
+        <span class="modal-icon" id="modal-icon">🌸</span>
+        <img class="modal-banner-img" id="modal-banner-img" src="" alt="Episode Banner Preview" style="display: none;">
+      </div>
+      <div class="modal-body-container">
+        <span class="modal-episode-tag">EPISODE <span id="modal-episode-num">1</span></span>
+        <h2 class="modal-title" id="modal-title">The Cute Bangalan</h2>
+        <div class="modal-meta-row">
+          <span class="modal-match">99% Match</span>
+          <span class="modal-duration" id="modal-duration">45m</span>
+          <span class="modal-badge">17+</span>
+          <span class="modal-badge">Ultra HD 4K</span>
+        </div>
+        <p class="modal-description" id="modal-description">
+          Detailed text goes here...
+        </p>
+        <button class="btn-next-episode" id="btn-next-episode">Next Episode ⏭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden YouTube Player Container -->
+  <div id="yt-player"></div>
+
+  <!-- Floating Music Toggle Control -->
+  <button id="music-toggle" class="music-toggle-hidden" title="Toggle Music">🎵</button>
+
+  <!-- Scripts -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+</html>
